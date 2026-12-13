@@ -360,7 +360,7 @@ h2 .gold-word,.hero h1{background-size:200% auto}
       <a href="#voice">النطق العربي</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
-    <a class="btn btn-gold btn-nav" style="margin-inline-start:auto" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">
+    <a class="btn btn-gold btn-nav" style="margin-inline-start:auto" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.1/CashR-v2.7.1.apk" data-download-latest>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>
       حمّل التطبيق
     </a>
@@ -381,7 +381,7 @@ h2 .gold-word,.hero h1{background-size:200% auto}
         <h1 class="rise d2">حسابات محلك<br>بقت <span class="hl">أسهل<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q 100 0 197 8" fill="none" stroke="#f5b921" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
         <p class="lead rise d3">مع <b dir="ltr">CashR</b> سجّل ديون عملائك وموردينك، ابعت تذكير واتساب بضغطة، وتابع تقارير محلك أول بأول — بالعربي وببساطة، وحتى لو مش بتعرف تقرا، التطبيق بينطق لك كل حاجة.</p>
         <div class="hero-cta rise d4">
-          <a class="btn btn-gold" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">
+          <a class="btn btn-gold" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.1/CashR-v2.7.1.apk" data-download-latest>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>
             حمّل أحدث نسخة
           </a>
@@ -577,7 +577,7 @@ h2 .gold-word,.hero h1{background-size:200% auto}
         <img class="app-ic" src="assets/icon.png" alt="أيقونة تطبيق CashR">
         <h2>جاهز تريّح دماغك من الدفتر؟</h2>
         <p>حمّل CashR دلوقتي وابدأ سجّل حسابات محلك في دقايق — تقدر تبدأ كضيف على طول، وتعمل حسابك بعدين عشان المزامنة السحابية.</p>
-        <a class="btn btn-gold" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">
+        <a class="btn btn-gold" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.1/CashR-v2.7.1.apk" data-download-latest>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>
           حمّل أحدث نسخة
         </a>
@@ -665,6 +665,27 @@ h2 .gold-word,.hero h1{background-size:200% auto}
 
 <script>
 (function(){for(var i=0;i<26;i++){var s=document.createElement('span');s.className='spark';var z=4+Math.random()*9;s.style.width=s.style.height=z+'px';s.style.left=(Math.random()*100)+'vw';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(s);}})();
+</script>
+<script>
+(function(){
+  // Download buttons always point at the newest published CashR release:
+  // fetch the latest GitHub release and swap in its APK asset URL.
+  // The static href stays as a fallback if the API is unreachable.
+  fetch('https://api.github.com/repos/rffmm/cashr-updates/releases/latest',
+        {headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rel){
+      if(!rel || !rel.assets) return;
+      var apk = rel.assets.filter(function(a){
+        return /\.apk$/i.test(a.name) && a.browser_download_url;
+      })[0];
+      if(!apk) return;
+      document.querySelectorAll('[data-download-latest]').forEach(function(a){
+        a.href = apk.browser_download_url;
+      });
+    })
+    .catch(function(){ /* keep fallback href */ });
+})();
 </script>
 </body>
 </html>
