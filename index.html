@@ -28,6 +28,17 @@
 </head>
 <body>
 <div id="root"></div>
+<noscript>
+  <div style="text-align:center;padding:3rem 1rem">
+    <h1>CashR — حسابات محلك بقت أسهل</h1>
+    <p><a href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.3/CashR-v2.7.3.apk" style="color:#f6c453;font-weight:900">⬇️ حمّل أحدث نسخة</a></p>
+    <p>
+      <a href="https://wa.me/201027814323" style="color:#fff">واتساب</a> ·
+      <a href="https://www.facebook.com/share/1KfhscxGw7/" style="color:#fff">فيسبوك</a> ·
+      <a href="mailto:cashrrrapp@gmail.com" style="color:#fff">cashrrrapp@gmail.com</a>
+    </p>
+  </div>
+</noscript>
 <script type="text/babel">
 const {useState,useEffect}=React;
 const FALLBACK="https://github.com/rffmm/cashr-updates/releases/download/v2.7.3/CashR-v2.7.3.apk";
@@ -35,8 +46,8 @@ function useLatest(){
   const [url,setUrl]=useState(FALLBACK);
   useEffect(()=>{
     fetch("https://api.github.com/repos/rffmm/cashr-updates/releases/latest")
-      .then(r=>r.json()).then(d=>{
-        const apk=(d.assets||[]).find(a=>a.name.endsWith(".apk"));
+      .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+        const apk=(d.assets||[]).find(a=>/^CashR-.*\.apk$/i.test(a.name));
         if(apk) setUrl(apk.browser_download_url);
       }).catch(()=>{});
   },[]);
