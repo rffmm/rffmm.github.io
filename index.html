@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CashR — حسابات محلك بقت أسهل</title>
 <meta name="description" content="CashR تطبيق إدارة حسابات المحل والديون: عملاء، دفعات، تقارير، تذكير واتساب، وصوت عربي.">
-<link rel="icon" href="img/icon.png">
+<link rel="icon" href="assets/icon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -52,19 +52,19 @@ const features=[
 ["🧮","آلة حاسبة","حاسبة سريعة جوه التطبيق."],
 ["🔐","حماية وخصوصية","قفل وبصمة وإخفاء الأرصدة."],
 ["☁️","حسابك على أي تليفون","بياناتك محفوظة على حسابك ومتزامنة."]];
-const screens=[["img/home.webp","الرئيسية"],["img/accounts.webp","الحسابات"],["img/reports.webp","التقارير"],["img/login.webp","تسجيل الدخول"]];
+const screens=[["assets/screen-home.webp","الرئيسية"],["assets/screen-accounts.webp","الحسابات"],["assets/screen-reports.webp","التقارير"],["assets/screen-login.webp","تسجيل الدخول"]];
 function App(){
   const dl=useLatest();
   const [big,setBig]=useState(null);
   return (<div className="relative">
     {[...Array(14)].map((_,i)=>(<div key={i} className="coin" style={{width:18+(i%5)*10,height:18+(i%5)*10,top:(i*67)%90+"%",left:(i*37)%95+"%",animationDelay:(i*.4)+"s"}}/>))}
     <header className="relative z-10 flex items-center justify-between px-5 py-4 max-w-6xl mx-auto">
-      <div className="flex items-center gap-3"><img src="img/icon.png" className="w-12 h-12 rounded-2xl"/><b className="text-2xl">CashR</b></div>
+      <div className="flex items-center gap-3"><img src="assets/icon.png" className="w-12 h-12 rounded-2xl"/><b className="text-2xl">CashR</b></div>
       <a href={dl} className="btn font-black px-5 py-2.5 rounded-full">حمّل التطبيق</a>
     </header>
     <main className="relative z-10 max-w-6xl mx-auto px-5">
       <section className="text-center py-14 rise">
-        <img src="img/icon.png" className="w-32 h-32 mx-auto rounded-[2rem] shadow-2xl"/>
+        <img src="assets/icon.png" className="w-32 h-32 mx-auto rounded-[2rem] shadow-2xl"/>
         <h1 className="text-5xl md:text-7xl font-black mt-6">حسابات محلك <span className="gold">بقت أسهل</span></h1>
         <p className="text-xl text-white/80 mt-5 max-w-2xl mx-auto">سجّل عملاءك وديونك ودفعاتك، وبياناتك محفوظة على حسابك وتوصلك على أي تليفون.</p>
         <a href={dl} className="btn inline-block font-black text-xl px-10 py-4 rounded-full mt-8">⬇️ حمّل أحدث نسخة</a>
