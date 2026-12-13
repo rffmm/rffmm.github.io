@@ -3,189 +3,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CashR — حساباتك في أمان</title>
+<title>CashR — حسابات محلك بقت أسهل</title>
 <meta name="description" content="CashR تطبيق إدارة حسابات المحل والديون: عملاء، دفعات، تقارير، تذكير واتساب، وصوت عربي.">
 <link rel="icon" href="assets/icon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{font-family:'Cairo',system-ui,sans-serif;box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(1000px 600px at 80% -10%,#1d2c5c,#0b1226 60%);color:#fff;overflow-x:hidden;min-height:100vh}
-a{text-decoration:none;color:inherit}
-.wrap{max-width:1100px;margin:auto;padding:0 20px;position:relative;z-index:2}
-.coin{position:fixed;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f6c453 55%,#b97d0e);opacity:.7;animation:float 7s ease-in-out infinite;box-shadow:0 10px 25px rgba(0,0,0,.35);z-index:0;pointer-events:none}
+*{font-family:'Cairo',sans-serif}body{background:#0b1226;color:#fff;overflow-x:hidden}
+.gold{background:linear-gradient(135deg,#f6c453,#d99a1f);-webkit-background-clip:text;color:transparent}
+.btn{background:linear-gradient(135deg,#f6c453,#e8a91c);color:#1a1400;box-shadow:0 10px 30px rgba(246,196,83,.35);transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:1.5rem;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(246,196,83,.6)}
+.coin{position:absolute;border-radius:9999px;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f6c453 55%,#b97d0e);opacity:.85;animation:float 7s ease-in-out infinite;box-shadow:0 10px 25px rgba(0,0,0,.35)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-28px) rotate(18deg)}}
-/* 1+6: top bar — glowing name/logo rectangle + language toggle opposite */
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(246,196,83,.16),rgba(255,255,255,.05));border:1.5px solid rgba(246,196,83,.55);border-radius:22px;padding:10px 22px 10px 16px;box-shadow:0 0 26px rgba(246,196,83,.28),inset 0 0 18px rgba(246,196,83,.12)}
-html[dir=ltr] .brand{padding:10px 16px 10px 22px}
-.brand img{width:56px;height:56px;border-radius:16px;animation:logoglow 2.6s ease-in-out infinite}
-@keyframes logoglow{0%,100%{filter:drop-shadow(0 0 4px rgba(246,196,83,.45))}50%{filter:drop-shadow(0 0 18px rgba(246,196,83,.95))}}
-.brand .name{font-size:2.1rem;font-weight:900;letter-spacing:.5px;background:linear-gradient(100deg,#fff 20%,#f6c453 40%,#fff7dd 50%,#f6c453 60%,#fff 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
-@keyframes shimmer{from{background-position:180% 0}to{background-position:-40% 0}}
-.lang{display:flex;background:rgba(255,255,255,.07);border:1.5px solid rgba(246,196,83,.45);border-radius:999px;padding:4px;gap:4px;box-shadow:0 0 18px rgba(246,196,83,.15)}
-.lang button{border:0;background:transparent;color:#fff;font-family:inherit;font-weight:800;font-size:1rem;padding:8px 20px;border-radius:999px;cursor:pointer;transition:.25s}
-.lang button.on{background:linear-gradient(135deg,#f6c453,#e8a91c);color:#1a1400;box-shadow:0 6px 18px rgba(246,196,83,.4)}
-/* 2: typewriter hero */
-.hero{text-align:center;padding:56px 0 30px}
-.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:900;min-height:1.35em}
-.hero h1 .gold{background:linear-gradient(135deg,#ffe9a8,#f6c453 55%,#d99a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.caret{display:inline-block;width:5px;height:.95em;background:#f6c453;border-radius:3px;vertical-align:-.12em;margin-inline-start:6px;animation:blink .8s steps(1) infinite;box-shadow:0 0 12px rgba(246,196,83,.8)}
-@keyframes blink{50%{opacity:0}}
-.hero p{font-size:1.25rem;color:rgba(255,255,255,.82);max-width:640px;margin:14px auto 0;line-height:1.9}
-.btn{display:inline-block;background:linear-gradient(135deg,#f6c453,#e8a91c);color:#1a1400;font-weight:900;font-size:1.2rem;padding:16px 42px;border-radius:999px;margin-top:30px;box-shadow:0 12px 34px rgba(246,196,83,.4);transition:.25s;animation:pulse 2.4s ease-in-out infinite}
-.btn:hover{transform:translateY(-3px) scale(1.03)}
-@keyframes pulse{0%,100%{box-shadow:0 12px 30px rgba(246,196,83,.35)}50%{box-shadow:0 12px 44px rgba(246,196,83,.65)}}
-/* 3: services in moving circles on a slanted line */
-.diag{margin:64px -40px 10px;transform:rotate(-5deg);overflow:hidden;padding:26px 0;border-top:2px dashed rgba(246,196,83,.35);border-bottom:2px dashed rgba(246,196,83,.35);background:rgba(255,255,255,.03)}
-html[dir=ltr] .diag{transform:rotate(5deg)}
-.track{display:flex;gap:34px;width:max-content;animation:slide 34s linear infinite;padding:6px 0}
-.diag:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(50%)}}
-html[dir=ltr] .track{animation-name:slideL}
-@keyframes slideL{to{transform:translateX(-50%)}}
-.svc{width:132px;text-align:center;flex:0 0 auto}
-.svc .circ{width:104px;height:104px;margin:auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.16),rgba(255,255,255,.04) 65%);border:2px solid rgba(246,196,83,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 0 20px rgba(246,196,83,.12);animation:bob 3.4s ease-in-out infinite}
-.svc:nth-child(even) .circ{animation-delay:1.2s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.svc img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.svc span{display:block;margin-top:10px;font-weight:800;font-size:.98rem;color:#ffe9a8}
-/* 4: screenshot rectangles */
-section{padding:54px 0 8px}
-h2{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:900;text-align:center}
-h2 .gold{background:linear-gradient(135deg,#ffe9a8,#f6c453 55%,#d99a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
-@media(min-width:820px){.shots{grid-template-columns:repeat(4,1fr)}}
-.shots figure{text-align:center;cursor:pointer;transition:.3s}
-.shots figure:hover{transform:translateY(-8px) rotate(-1deg)}
-.shots img{width:100%;border-radius:26px;border:5px solid rgba(255,255,255,.16);box-shadow:0 28px 54px rgba(0,0,0,.55)}
-.shots figcaption{margin-top:12px;font-weight:800;font-size:1.05rem}
-/* steps */
-.steps{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:36px 24px;margin:54px 0;text-align:center}
-.steps .row{display:grid;grid-template-columns:1fr;gap:26px;margin-top:28px;font-weight:800;font-size:1.1rem}
-@media(min-width:720px){.steps .row{grid-template-columns:repeat(3,1fr)}}
-.steps img{width:82px;height:82px;object-fit:contain;display:block;margin:0 auto 12px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
-/* 5: bottom contact circles, logos only */
-footer{text-align:center;padding:20px 0 56px}
-.contacts{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
-.cbtn{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.16),rgba(255,255,255,.04) 65%);border:2px solid rgba(246,196,83,.5);display:flex;align-items:center;justify-content:center;transition:.25s;box-shadow:0 14px 28px rgba(0,0,0,.45)}
-.cbtn:hover{transform:translateY(-6px) scale(1.08)}
-.cbtn img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.fb{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#4c9aff,#1877f2 58%,#0d5fd1);color:#fff;font-family:Arial,sans-serif;font-weight:900;font-size:48px;line-height:70px;text-align:center;box-shadow:inset 0 -6px 12px rgba(0,0,0,.25),inset 0 5px 10px rgba(255,255,255,.35),0 10px 16px rgba(0,0,0,.45)}
-footer p{color:rgba(255,255,255,.5);margin-top:26px}
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;cursor:pointer}
-#lightbox img{max-height:92vh;max-width:94vw;border-radius:24px}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s both}.phone{border-radius:2rem;border:6px solid rgba(255,255,255,.15);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.marquee{display:flex;gap:2.5rem;white-space:nowrap;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(50%)}}
+.fic{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));transition:.3s}
+.card:hover .fic{transform:translateY(-5px) scale(1.06) rotate(-2deg)}
+.mic{width:26px;height:26px;object-fit:contain;vertical-align:-6px;margin-inline-end:.35rem}
+.cbtn{width:76px;height:76px;border-radius:9999px;display:flex;align-items:center;justify-content:center;transition:.25s}
+.cbtn:hover{transform:translateY(-5px) scale(1.07)}
+.cbtn img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.fb{width:60px;height:60px;border-radius:9999px;background:radial-gradient(circle at 32% 28%,#4c9aff,#1877f2 58%,#0d5fd1);color:#fff;font-family:Arial,sans-serif;font-weight:900;font-size:44px;line-height:64px;text-align:center;box-shadow:inset 0 -6px 12px rgba(0,0,0,.25),inset 0 5px 10px rgba(255,255,255,.35),0 10px 16px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="assets/icon.png" alt="CashR"><span class="name">CashR</span></div>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="btnAr" class="on" onclick="setLang('ar')">العربية</button>
-      <button id="btnEn" onclick="setLang('en')">English</button>
-    </div>
-  </header>
-
-  <div class="hero">
-    <h1><span class="gold" id="typed"></span><span class="caret"></span></h1>
-    <p data-i18n="sub"></p>
-    <a class="btn dl" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.3/CashR-v2.7.3.apk" data-i18n="download"></a>
-  </div>
-</div>
-
-<div class="diag"><div class="track" id="track"></div></div>
-
-<div class="wrap">
-  <section>
-    <h2><span data-i18n="inside1"></span> <span class="gold" data-i18n="inside2"></span></h2>
-    <div class="shots" id="shots"></div>
-  </section>
-
-  <div class="steps">
-    <h2 data-i18n="stepsTitle"></h2>
-    <div class="row">
-      <div><img src="assets/ic-update.webp" alt=""><span data-i18n="step1"></span></div>
-      <div><img src="assets/ic-account.webp" alt=""><span data-i18n="step2"></span></div>
-      <div><img src="assets/ic-add-customer.webp" alt=""><span data-i18n="step3"></span></div>
-    </div>
-    <a class="btn dl" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.3/CashR-v2.7.3.apk" data-i18n="downloadNow"></a>
-  </div>
-
-  <footer>
-    <div class="contacts">
-      <a class="cbtn" href="https://www.facebook.com/share/1KfhscxGw7/" aria-label="Facebook" title="Facebook"><span class="fb">f</span></a>
-      <a class="cbtn" href="mailto:cashrrrapp@gmail.com" aria-label="Email" title="Email"><img src="assets/ic-email.webp" alt="Email"></a>
-      <a class="cbtn" href="https://wa.me/201027814323" aria-label="WhatsApp" title="WhatsApp"><img src="assets/ic-whatsapp.webp" alt="WhatsApp"></a>
-    </div>
-    <p>© 2026 CashR — rFM</p>
-  </footer>
-</div>
-
-<div id="lightbox" onclick="this.style.display='none'"><img id="lightImg" alt=""></div>
+<div id="root"></div>
 <noscript>
-  <div style="text-align:center;padding:2rem 1rem">
-    <h1>CashR — حساباتك في أمان</h1>
+  <div style="text-align:center;padding:3rem 1rem">
+    <h1>CashR — حسابات محلك بقت أسهل</h1>
     <p><a href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.3/CashR-v2.7.3.apk" style="color:#f6c453;font-weight:900">حمّل أحدث نسخة</a></p>
-    <p><a href="https://wa.me/201027814323" style="color:#fff">واتساب</a> · <a href="https://www.facebook.com/share/1KfhscxGw7/" style="color:#fff">فيسبوك</a> · <a href="mailto:cashrrrapp@gmail.com" style="color:#fff">cashrrrapp@gmail.com</a></p>
+    <p>
+      <a href="https://wa.me/201027814323" style="color:#fff">واتساب</a> ·
+      <a href="https://www.facebook.com/share/1KfhscxGw7/" style="color:#fff">فيسبوك</a> ·
+      <a href="mailto:cashrrrapp@gmail.com" style="color:#fff">cashrrrapp@gmail.com</a>
+    </p>
   </div>
 </noscript>
-<script>
-var I18N={
-ar:{title:"CashR — حساباتك في أمان",typed:"حساباتك في أمان",
-sub:"سجّل عملاءك وديونك ودفعاتك، وبياناتك محفوظة على حسابك وتوصلك على أي تليفون.",
-download:"حمّل أحدث نسخة",downloadNow:"حمّل CashR دلوقتي",
-inside1:"من جوه",inside2:"التطبيق",stepsTitle:"ابدأ في ٣ خطوات",
-step1:"١ — حمّل التطبيق",step2:"٢ — اعمل حسابك",step3:"٣ — سجّل أول عميل",
-services:["العملاء والموردين","البيع الآجل والدفعات","تقارير وإحصائيات","صوت عربي","إدخال الاسم بالصوت","تذكير واتساب","آلة حاسبة","حماية وخصوصية","حسابك على أي تليفون"],
-screens:["الرئيسية","الحسابات","التقارير","تسجيل الدخول"]},
-en:{title:"CashR — Your Accounts Are Safe",typed:"Your accounts are safe",
-sub:"Record your customers, debts and payments. Your data is saved to your account and reaches you on any phone.",
-download:"Download the latest version",downloadNow:"Download CashR now",
-inside1:"Inside",inside2:"the app",stepsTitle:"Start in 3 steps",
-step1:"1 — Download the app",step2:"2 — Create your account",step3:"3 — Add your first customer",
-services:["Customers & suppliers","Credit sales & payments","Reports & statistics","Arabic voice","Voice name entry","WhatsApp reminders","Calculator","Protection & privacy","Your account on any phone"],
-screens:["Home","Accounts","Reports","Sign in"]}};
-var SVC_ICONS=["assets/ic-customers.webp","assets/ic-wallet.webp","assets/ic-reports.webp","assets/ic-voice.webp","assets/ic-mic.webp","assets/ic-whatsapp.webp","assets/ic-calculator.webp","assets/ic-shield.webp","assets/ic-backup.webp"];
-var SHOTS=["assets/screen-home.webp","assets/screen-accounts.webp","assets/screen-reports.webp","assets/screen-login.webp"];
-var lang=localStorage.getItem("cashr-lang")||"ar", typeTimer=null;
-function render(){
-  var t=I18N[lang];
-  document.documentElement.lang=lang;
-  document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
-  document.title=t.title;
-  document.getElementById("btnAr").className=(lang==="ar"?"on":"");
-  document.getElementById("btnEn").className=(lang==="en"?"on":"");
-  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t[el.getAttribute("data-i18n")];});
-  var items=t.services.map(function(s,i){return '<div class="svc"><div class="circ"><img src="'+SVC_ICONS[i]+'" alt="'+s+'"></div><span>'+s+'</span></div>';}).join("");
-  document.getElementById("track").innerHTML=items+items;
-  document.getElementById("shots").innerHTML=SHOTS.map(function(s,i){
-    return '<figure onclick="zoom(\''+s+'\')"><img src="'+s+'" alt="'+t.screens[i]+'"><figcaption>'+t.screens[i]+'</figcaption></figure>';}).join("");
-  typeLoop(t.typed);
+<script type="text/babel">
+const {useState,useEffect}=React;
+const FALLBACK="https://github.com/rffmm/cashr-updates/releases/download/v2.7.3/CashR-v2.7.3.apk";
+function useLatest(){
+  const [url,setUrl]=useState(FALLBACK);
+  useEffect(()=>{
+    fetch("https://api.github.com/repos/rffmm/cashr-updates/releases/latest")
+      .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+        const apk=(d.assets||[]).find(a=>/^CashR-.*\.apk$/i.test(a.name));
+        if(apk) setUrl(apk.browser_download_url);
+      }).catch(()=>{});
+  },[]);
+  return url;
 }
-function setLang(l){lang=l;localStorage.setItem("cashr-lang",l);render();}
-function zoom(src){document.getElementById("lightImg").src=src;document.getElementById("lightbox").style.display="flex";}
-function typeLoop(text){
-  clearTimeout(typeTimer);
-  var el=document.getElementById("typed"),i=0,del=false;
-  (function tick(){
-    el.textContent=text.slice(0,i);
-    var wait=del?55:115;
-    if(!del&&i===text.length){del=true;wait=2100;}
-    else if(del&&i===0){del=false;wait=650;}
-    else i+=del?-1:1;
-    typeTimer=setTimeout(tick,wait);
-  })();
+const features=[
+["assets/ic-customers.webp","العملاء والموردين","سجّل عملاءك وموردينك وابحث عنهم في ثواني."],
+["assets/ic-wallet.webp","البيع الآجل والدفعات","ديون ودفعات جزئية وحد ائتمان وتنبيهات."],
+["assets/ic-reports.webp","تقارير وإحصائيات","تقارير يومية وشهرية ورسوم توضح شغلك."],
+["assets/ic-voice.webp","صوت عربي","اضغط على أي كلام مهم والتطبيق ينطقه."],
+["assets/ic-mic.webp","إدخال الاسم بالصوت","قول الاسم والتطبيق يكتبه."],
+["assets/ic-whatsapp.webp","تذكير واتساب","كارت تذكير جاهز باسم العميل وإجمالي دينه."],
+["assets/ic-calculator.webp","آلة حاسبة","حاسبة سريعة جوه التطبيق."],
+["assets/ic-shield.webp","حماية وخصوصية","قفل وبصمة وإخفاء الأرصدة."],
+["assets/ic-backup.webp","حسابك على أي تليفون","بياناتك محفوظة على حسابك ومتزامنة."]];
+const screens=[["assets/screen-home.webp","الرئيسية"],["assets/screen-accounts.webp","الحسابات"],["assets/screen-reports.webp","التقارير"],["assets/screen-login.webp","تسجيل الدخول"]];
+function App(){
+  const dl=useLatest();
+  const [big,setBig]=useState(null);
+  return (<div className="relative">
+    {[...Array(14)].map((_,i)=>(<div key={i} className="coin" style={{width:18+(i%5)*10,height:18+(i%5)*10,top:(i*67)%90+"%",left:(i*37)%95+"%",animationDelay:(i*.4)+"s"}}/>))}
+    <header className="relative z-10 flex items-center justify-between px-5 py-4 max-w-6xl mx-auto">
+      <div className="flex items-center gap-3"><img src="assets/icon.png" className="w-12 h-12 rounded-2xl"/><b className="text-2xl">CashR</b></div>
+      <a href={dl} className="btn font-black px-5 py-2.5 rounded-full">حمّل التطبيق</a>
+    </header>
+    <main className="relative z-10 max-w-6xl mx-auto px-5">
+      <section className="text-center py-14 rise">
+        <img src="assets/icon.png" className="w-32 h-32 mx-auto rounded-[2rem] shadow-2xl"/>
+        <h1 className="text-5xl md:text-7xl font-black mt-6">حسابات محلك <span className="gold">بقت أسهل</span></h1>
+        <p className="text-xl text-white/80 mt-5 max-w-2xl mx-auto">سجّل عملاءك وديونك ودفعاتك، وبياناتك محفوظة على حسابك وتوصلك على أي تليفون.</p>
+        <a href={dl} className="btn inline-block font-black text-xl px-10 py-4 rounded-full mt-8">حمّل أحدث نسخة</a>
+      </section>
+      <div className="overflow-hidden py-3 border-y border-white/10"><div className="marquee font-bold text-white/70">
+        {[...features,...features].map((f,i)=>(<span key={i}><img src={f[0]} alt="" className="mic"/>{f[1]}</span>))}
+      </div></div>
+      <section className="grid md:grid-cols-3 gap-5 py-14">
+        {features.map((f,i)=>(<div key={i} className="card p-6 rise" style={{animationDelay:(i*.07)+"s"}}>
+          <img src={f[0]} alt={f[1]} className="fic"/><h3 className="font-black text-xl mt-3">{f[1]}</h3>
+          <p className="text-white/75 mt-2">{f[2]}</p></div>))}
+      </section>
+      <section className="py-8">
+        <h2 className="text-4xl font-black text-center">من جوه <span className="gold">التطبيق</span></h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-8">
+          {screens.map((s,i)=>(<figure key={i} className="text-center cursor-pointer" onClick={()=>setBig(s[0])}>
+            <img src={s[0]} className="phone w-full"/><figcaption className="mt-3 font-bold">{s[1]}</figcaption></figure>))}
+        </div>
+      </section>
+      <section className="card p-8 my-14 text-center">
+        <h2 className="text-3xl font-black">ابدأ في ٣ خطوات</h2>
+        <div className="grid md:grid-cols-3 gap-6 mt-6 text-white/85 font-bold">
+          <div><img src="assets/ic-update.webp" alt="" className="fic mx-auto mb-3"/>١ — حمّل التطبيق</div><div><img src="assets/ic-account.webp" alt="" className="fic mx-auto mb-3"/>٢ — اعمل حسابك</div><div><img src="assets/ic-add-customer.webp" alt="" className="fic mx-auto mb-3"/>٣ — سجّل أول عميل</div>
+        </div>
+        <a href={dl} className="btn inline-block font-black text-lg px-8 py-3.5 rounded-full mt-8">حمّل CashR دلوقتي</a>
+      </section>
+      <footer className="text-center pb-14">
+        <div className="flex justify-center gap-5 flex-wrap">
+          <a className="card cbtn" href="https://wa.me/201027814323" aria-label="واتساب" title="واتساب"><img src="assets/ic-whatsapp.webp" alt="واتساب"/></a>
+          <a className="card cbtn" href="https://www.facebook.com/share/1KfhscxGw7/" aria-label="فيسبوك" title="فيسبوك"><span className="fb">f</span></a>
+          <a className="card cbtn" href="mailto:cashrrrapp@gmail.com" aria-label="الإيميل" title="الإيميل"><img src="assets/ic-email.webp" alt="الإيميل"/></a>
+        </div>
+        <p className="text-white/50 mt-6">© 2026 CashR — rFM</p>
+      </footer>
+    </main>
+    {big && (<div className="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-5" onClick={()=>setBig(null)}>
+      <img src={big} className="max-h-[92vh] rounded-3xl"/></div>)}
+  </div>);
 }
-for(var c=0;c<14;c++){var d=document.createElement("div");d.className="coin";
-  var sz=16+(c%5)*10;d.style.width=sz+"px";d.style.height=sz+"px";
-  d.style.top=((c*67)%92)+"%";d.style.left=((c*37)%96)+"%";d.style.animationDelay=(c*.4)+"s";
-  document.body.appendChild(d);}
-render();
-fetch("https://api.github.com/repos/rffmm/cashr-updates/releases/latest")
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-  .then(function(d){var apk=(d.assets||[]).filter(function(a){return /^CashR-.*\.apk$/i.test(a.name);})[0];
-    if(apk)document.querySelectorAll(".dl").forEach(function(a){a.href=apk.browser_download_url;});})
-  .catch(function(){});
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
 </script>
 </body>
 </html>
