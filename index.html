@@ -4,122 +4,184 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CashR — حسابات محلك بقت أسهل</title>
-<meta name="description" content="CashR تطبيق إدارة حسابات المحل والديون: عملاء وموردين، دفعات جزئية، تقارير، نطق عربي باللمس، مزامنة على حسابك، وخزنة سرية.">
+<meta name="description" content="CashR تطبيق إدارة حسابات المحل والديون: عملاء وموردين، بيع آجل ودفعات جزئية، تقارير، تذكير واتساب، ونطق عربي باللمس.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a1633;--navy2:#12245c;--gold:#f5b921;--gold2:#ffd75e;--cream:#fff7e6;--teal:#19c2a6;--ink:#101a38}
+:root{--navy:#0a1633;--navy2:#12245c;--gold:#f5b921;--gold2:#ffd75e;--cream:#fff7e6;--teal:#19c2a6;--pink:#ff6b9d;--ink:#101a38}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
 html{scroll-behavior:smooth}
 body{background:var(--navy);color:var(--cream);overflow-x:hidden}
 a{text-decoration:none;color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+/* floating background shapes */
+.shapes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:42% 58% 63% 37%/45% 42% 58% 55%;filter:blur(2px);opacity:.5;animation:morph 12s ease-in-out infinite alternate}
+.blob.b1{width:420px;height:420px;background:radial-gradient(circle at 30% 30%,#2a4db3,transparent 70%);top:-120px;inset-inline-start:-100px}
+.blob.b2{width:360px;height:360px;background:radial-gradient(circle at 30% 30%,#8a6207,transparent 70%);top:38%;inset-inline-end:-140px;animation-delay:-4s}
+.blob.b3{width:300px;height:300px;background:radial-gradient(circle at 30% 30%,#0d5c4e,transparent 70%);bottom:-110px;inset-inline-start:22%;animation-delay:-8s}
+@keyframes morph{to{border-radius:58% 42% 37% 63%/55% 58% 42% 45%;transform:rotate(24deg) scale(1.12)}}
+.orb{position:absolute;border-radius:50%;animation:rise linear infinite;opacity:.75}
+@keyframes rise{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-12vh) rotate(340deg)}}
+.ring{position:absolute;border:2px dashed rgba(245,185,33,.4);border-radius:50%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 nav{position:fixed;top:0;right:0;left:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(10,22,51,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,185,33,.25)}
-.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:26px;letter-spacing:.5px}
-.logo img{width:46px;height:46px;border-radius:13px;box-shadow:0 6px 20px rgba(245,185,33,.45)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:26px}
+.logo img{width:46px;height:46px;border-radius:13px;box-shadow:0 6px 20px rgba(245,185,33,.45);animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
 .logo span{color:var(--gold)}
 .navlinks{display:flex;gap:26px;font-weight:700}
-.navlinks a:hover{color:var(--gold2)}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);font-weight:900;padding:14px 34px;border-radius:50px;box-shadow:0 10px 30px rgba(245,185,33,.45);transition:.25s;border:none;cursor:pointer;font-size:18px}
-.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(245,185,33,.6)}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;bottom:-5px;right:0;width:0;height:3px;border-radius:3px;background:var(--gold);transition:.3s}
+.navlinks a:hover{color:var(--gold2)}.navlinks a:hover::after{width:100%}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);font-weight:900;padding:14px 34px;border-radius:50px;box-shadow:0 10px 30px rgba(245,185,33,.45);transition:.25s;border:none;cursor:pointer;font-size:18px;position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);inset-inline-start:-70%;animation:btnshine 3.2s ease-in-out infinite}
+@keyframes btnshine{0%,55%{inset-inline-start:-70%}90%,100%{inset-inline-start:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 40px rgba(245,185,33,.65)}
 .btn.ghost{background:transparent;color:var(--cream);border:2px solid rgba(255,247,230,.5);box-shadow:none}
-.hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:130px 6vw 70px;background:radial-gradient(900px 500px at 85% 10%,#1d3a8f 0%,transparent 60%),radial-gradient(700px 450px at 10% 90%,#3a2a05 0%,transparent 55%),linear-gradient(160deg,var(--navy2),var(--navy) 65%)}
+main{position:relative;z-index:1}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:130px 6vw 80px;background:radial-gradient(900px 500px at 85% 10%,rgba(29,58,143,.85),transparent 60%),radial-gradient(700px 450px at 10% 90%,rgba(58,42,5,.8),transparent 55%)}
 #bg3d{position:absolute;inset:0;z-index:0}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;width:100%}
-.badge{display:inline-block;background:rgba(245,185,33,.15);border:1px solid var(--gold);color:var(--gold2);padding:6px 18px;border-radius:50px;font-weight:800;margin-bottom:20px}
-h1{font-size:clamp(42px,6.5vw,78px);font-weight:900;line-height:1.15}
-h1 .gold{background:linear-gradient(90deg,var(--gold2),var(--gold),#fff0b3,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
-@keyframes shine{to{background-position:200% center}}
-.hero p{font-size:clamp(17px,2vw,22px);opacity:.9;margin:22px 0 32px;line-height:1.9;max-width:560px}
+.badge{display:inline-block;background:rgba(245,185,33,.15);border:1px solid var(--gold);color:var(--gold2);padding:6px 18px;border-radius:50px;font-weight:800;margin-bottom:20px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(245,185,33,.12)}}
+h1{font-size:clamp(42px,6.5vw,80px);font-weight:900;line-height:1.15}
+h1 .gold{background:linear-gradient(90deg,var(--gold2),var(--gold),#fff0b3,var(--pink),var(--gold));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.4s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.hero p{font-size:clamp(17px,2vw,22px);opacity:.92;margin:22px 0 32px;line-height:1.9;max-width:560px}
 .cta{display:flex;gap:16px;flex-wrap:wrap}
 .stats{display:flex;gap:38px;margin-top:44px;flex-wrap:wrap}
 .stats b{font-size:30px;color:var(--gold2);display:block}
 .stats span{opacity:.75;font-weight:600}
-.phone{justify-self:center;width:min(320px,80vw);border-radius:42px;border:6px solid #22336b;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(245,185,33,.35),0 0 80px rgba(245,185,33,.25);transform:rotate(-3deg)}
-section{padding:100px 6vw}
+.phonewrap{position:relative;justify-self:center}
+.phone{width:min(320px,80vw);border-radius:42px;border:6px solid #22336b;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(245,185,33,.35),0 0 80px rgba(245,185,33,.25);transform:rotate(-3deg);display:block}
+.chip{position:absolute;background:rgba(18,36,92,.92);border:1px solid rgba(245,185,33,.55);border-radius:18px;padding:10px 16px;font-weight:900;box-shadow:0 16px 36px rgba(0,0,0,.45);white-space:nowrap;z-index:3}
+.chip.c1{top:6%;inset-inline-start:-16%}
+.chip.c2{bottom:16%;inset-inline-end:-14%}
+.chip.c3{bottom:-4%;inset-inline-start:-6%}
+.marquee{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:var(--ink);overflow:hidden;padding:13px 0;transform:rotate(-1.2deg) scale(1.03);box-shadow:0 14px 36px rgba(0,0,0,.4);position:relative;z-index:2}
+.marquee .track{display:flex;gap:44px;width:max-content;font-weight:900;font-size:19px;animation:scrollx 24s linear infinite}
+@keyframes scrollx{to{transform:translateX(50%)}}
+section{padding:100px 6vw;position:relative}
 .sec-title{text-align:center;font-size:clamp(32px,4.5vw,52px);font-weight:900;margin-bottom:14px}
-.sec-sub{text-align:center;opacity:.8;font-size:19px;margin-bottom:56px}
+.sec-sub{text-align:center;opacity:.82;font-size:19px;margin-bottom:56px}
 .gold{color:var(--gold2)}
-.features{background:linear-gradient(180deg,var(--navy),#0d1d47)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.card{background:linear-gradient(160deg,rgba(255,247,230,.07),rgba(255,247,230,.02));border:1px solid rgba(245,185,33,.22);border-radius:26px;padding:32px 26px;transition:.3s}
-.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.card .ic{font-size:44px;margin-bottom:16px;display:block}
+.card{background:linear-gradient(160deg,rgba(255,247,230,.08),rgba(255,247,230,.02));border:1px solid rgba(245,185,33,.22);border-radius:26px;padding:32px 26px;transition:.3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card .ic{font-size:46px;margin-bottom:16px;display:block;animation:bob 3.6s ease-in-out infinite}
+.card:nth-child(2n) .ic{animation-delay:-1.2s}.card:nth-child(3n) .ic{animation-delay:-2.2s}
 .card h3{font-size:22px;margin-bottom:10px}
-.card p{opacity:.82;line-height:1.85}
-.voice{background:radial-gradient(800px 420px at 50% 0%,#17306e,transparent),var(--navy);text-align:center}
-.voice .big{font-size:clamp(30px,4.5vw,54px);font-weight:900;line-height:1.4;max-width:850px;margin:0 auto 20px}
-.voice p{opacity:.85;font-size:20px;line-height:1.9;max-width:700px;margin:0 auto}
-.screens{background:#0d1d47}
+.card p{opacity:.84;line-height:1.85}
+.voice{text-align:center;background:radial-gradient(800px 420px at 50% 0%,rgba(23,48,110,.9),transparent)}
+.voice .big{font-size:clamp(30px,4.5vw,54px);font-weight:900;line-height:1.45;max-width:850px;margin:0 auto 20px}
+.voice p{opacity:.87;font-size:20px;line-height:1.9;max-width:700px;margin:0 auto}
+.wave{display:flex;gap:6px;justify-content:center;align-items:center;height:64px;margin:34px auto 6px}
+.wave i{width:8px;border-radius:6px;background:linear-gradient(var(--gold2),var(--gold));animation:eq 1.1s ease-in-out infinite}
+@keyframes eq{50%{transform:scaleY(.28)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.step{text-align:center;background:rgba(255,247,230,.05);border:1px dashed rgba(245,185,33,.4);border-radius:26px;padding:34px 24px}
+.step .num{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 28px rgba(245,185,33,.45);animation:bob 3.2s ease-in-out infinite}
+.step h3{margin-bottom:9px;font-size:21px}.step p{opacity:.84;line-height:1.85}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}
 .shots figure{text-align:center}
 .shots img{width:100%;border-radius:30px;border:3px solid rgba(245,185,33,.35);box-shadow:0 26px 60px rgba(0,0,0,.5);transition:.35s;cursor:zoom-in}
-.shots img:hover{transform:scale(1.04) rotate(-1deg)}
+.shots img:hover{transform:scale(1.05) rotate(-1.4deg)}
 .shots figcaption{margin-top:14px;font-weight:800;font-size:18px}
-.download{text-align:center;background:radial-gradient(700px 400px at 50% 100%,#3a2a05,transparent),var(--navy)}
-.download img{width:120px;border-radius:30px;box-shadow:0 20px 50px rgba(245,185,33,.4);margin-bottom:24px}
-.ver{opacity:.75;margin-top:16px;font-weight:700}
-footer{background:#060f28;padding:56px 6vw 34px;text-align:center;border-top:1px solid rgba(245,185,33,.2)}
+.shops{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shops span{background:rgba(255,247,230,.07);border:1px solid rgba(245,185,33,.35);padding:11px 24px;border-radius:50px;font-weight:800;transition:.25s}
+.shops span:hover{background:var(--gold);color:var(--ink);transform:translateY(-4px) rotate(-1deg)}
+.download{text-align:center;background:radial-gradient(700px 400px at 50% 100%,rgba(58,42,5,.9),transparent)}
+.download img{width:124px;border-radius:30px;box-shadow:0 20px 50px rgba(245,185,33,.45);margin-bottom:24px;animation:bob 3.4s ease-in-out infinite}
+.ver{opacity:.78;margin-top:16px;font-weight:700}
+footer{background:rgba(6,15,40,.92);padding:56px 6vw 34px;text-align:center;border-top:1px solid rgba(245,185,33,.2);position:relative;z-index:1}
 .contact{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0}
 .contact a{background:rgba(255,247,230,.06);border:1px solid rgba(245,185,33,.3);padding:13px 26px;border-radius:50px;font-weight:800;transition:.25s}
 .contact a:hover{background:var(--gold);color:var(--ink);transform:translateY(-3px)}
 .copy{opacity:.55;font-size:14px;margin-top:10px}
-.lightbox{position:fixed;inset:0;background:rgba(4,8,24,.92);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;background:rgba(4,8,24,.93);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
 .lightbox img{max-height:92vh;max-width:92vw;border-radius:26px}
-.reveal{opacity:0;transform:translateY(46px)}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.stats{justify-content:center}.navlinks{display:none}}
+.reveal{opacity:0}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.stats{justify-content:center}.navlinks{display:none}.chip.c1{inset-inline-start:-2%}.chip.c2{inset-inline-end:-2%}.chip.c3{inset-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
 </style>
 </head>
 <body>
+<div class="shapes" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="ring" style="width:190px;height:190px;top:12%;inset-inline-end:5%"></div>
+  <div class="ring" style="width:120px;height:120px;top:64%;inset-inline-start:3%;animation-direction:reverse"></div>
+</div>
+
 <nav>
   <a class="logo" href="#"><img src="img/icon.png" alt="CashR">Cash<span>R</span></a>
-  <div class="navlinks"><a href="#features">المميزات</a><a href="#screens">الشاشات</a><a href="#download">التحميل</a><a href="#contact">تواصل</a></div>
+  <div class="navlinks"><a href="#features">المميزات</a><a href="#how">بيشتغل إزاي</a><a href="#screens">الشاشات</a><a href="#contact">تواصل</a></div>
   <a class="btn" style="padding:10px 26px;font-size:16px" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">حمّل التطبيق</a>
 </nav>
 
+<main>
 <header class="hero">
   <canvas id="bg3d"></canvas>
   <div class="hero-grid">
     <div>
-      <span class="badge">✨ الإصدار 2.7.0 — خزنة سرية وآلة حاسبة عائمة</span>
+      <span class="badge">📒 دفتر حسابات محلك الذكي</span>
       <h1>حسابات محلك<br><span class="gold">بقت أسهل</span></h1>
       <p>سجّل عملاءك وديونك ودفعاتك في مكان واحد، بياناتك محفوظة على حسابك وتوصلك على أي تليفون، والتطبيق بيكلّمك بالعربي لو مش بتعرف تقرا.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">⬇️ حمّل أحدث نسخة</a>
-        <a class="btn ghost" href="#features">اكتشف المميزات</a>
+        <a class="btn" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">⬇️ حمّل التطبيق دلوقتي</a>
+        <a class="btn ghost" href="#features">اكتشف المميزات ✨</a>
       </div>
       <div class="stats">
-        <div><b data-count="100">0</b><span>% مزامنة على حسابك</span></div>
-        <div><b data-count="24">0</b><span>ساعة بياناتك معاك</span></div>
+        <div><b data-count="100">0</b><span>% بياناتك محفوظة</span></div>
+        <div><b data-count="24">0</b><span>ساعة حساباتك معاك</span></div>
         <div><b data-count="2">0</b><span>لغة: عربي وإنجليزي</span></div>
       </div>
     </div>
-    <img class="phone" id="heroPhone" src="img/home.webp" alt="شاشة CashR الرئيسية">
+    <div class="phonewrap">
+      <img class="phone" id="heroPhone" src="img/home.webp" alt="شاشة CashR الرئيسية">
+      <div class="chip c1">💰 دينك متسجل</div>
+      <div class="chip c2">💬 تذكير واتساب</div>
+      <div class="chip c3">🔊 بينطق بالعربي</div>
+    </div>
   </div>
 </header>
 
-<section class="features" id="features">
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="features">
   <h2 class="sec-title reveal">كل اللي محلك محتاجه <span class="gold">في تطبيق واحد</span></h2>
   <p class="sec-sub reveal">من غير دفاتر، من غير نسيان، من غير ديون ضايعة</p>
   <div class="grid">
-    <div class="card reveal"><span class="ic">👥</span><h3>عملاء وموردين</h3><p>عدد غير محدود، بحث فوري، إضافة من جهات اتصال تليفونك، وحد ائتمان مع تنبيه لما العميل يعدّيه.</p></div>
+    <div class="card reveal"><span class="ic">👥</span><h3>عملاء وموردين</h3><p>عدد غير محدود، بحث فوري، إضافة من جهات اتصال تليفونك، وتنبيه لما العميل يعدّي حد الائتمان.</p></div>
     <div class="card reveal"><span class="ic">💰</span><h3>بيع آجل ودفعات جزئية</h3><p>سجّل البيع الآجل والدفعات حتى لو جزئية، مع صورة الفاتورة وملاحظة صوتية لكل معاملة.</p></div>
-    <div class="card reveal"><span class="ic">☁️</span><h3>بياناتك على حسابك</h3><p>مزامنة تلقائية كل دقيقة، سجّل دخولك من أي تليفون تلاقي كل حاجة زي ما هي.</p></div>
+    <div class="card reveal"><span class="ic">☁️</span><h3>بياناتك على حسابك</h3><p>حساباتك محفوظة على حسابك، سجّل دخولك من أي تليفون تلاقي كل حاجة زي ما هي.</p></div>
     <div class="card reveal"><span class="ic">📊</span><h3>تقارير وإحصائيات</h3><p>تقارير يومية وأسبوعية وشهرية، مصروفات المحل وصافي الربح، وتصدير Excel وPDF.</p></div>
     <div class="card reveal"><span class="ic">💬</span><h3>تذكير واتساب</h3><p>كارت تذكير أنيق باسم العميل وإجمالي دينه وتوقيعك، بيتبعت على واتساب بضغطة واحدة.</p></div>
-    <div class="card reveal"><span class="ic">🔐</span><h3>خزنة سرية</h3><p>ضغطتين على شعار التطبيق تفتح خزنة مشفرة لصورك وملفاتك، مخفية عن الجهاز وقابلة للاسترجاع.</p></div>
-    <div class="card reveal"><span class="ic">🧮</span><h3>آلة حاسبة عائمة</h3><p>نافذة صغيرة بتتحرك وتتصغر وتتكبر في أي مكان على الشاشة، بنفس ستايل التطبيق.</p></div>
-    <div class="card reveal"><span class="ic">🛡️</span><h3>حماية كاملة</h3><p>قفل برقم سري وبصمة، إخفاء الأرصدة بالعين، قاعدة بيانات مشفرة، ونسخ احتياطي.</p></div>
-    <div class="card reveal"><span class="ic">🌙</span><h3>وضع ليلي ونهاري</h3><p>شكل فخم كحلي ودهبي بالنهار وبالليل، وأيقونات ثلاثية الأبعاد في كل مكان.</p></div>
+    <div class="card reveal"><span class="ic">🧾</span><h3>كشف حساب العميل</h3><p>كشف كامل بكل معاملات العميل، يتبعت صورة أو PDF في أي وقت.</p></div>
+    <div class="card reveal"><span class="ic">🧮</span><h3>آلة حاسبة جوه التطبيق</h3><p>احسب بسرعة وانت بتسجل، من غير ما تخرج من التطبيق.</p></div>
+    <div class="card reveal"><span class="ic">🛡️</span><h3>حماية كاملة</h3><p>قفل برقم سري وبصمة، إخفاء الأرصدة بالعين، ونسخ احتياطي لبياناتك.</p></div>
+    <div class="card reveal"><span class="ic">🌙</span><h3>وضع ليلي ونهاري</h3><p>شكل فخم كحلي ودهبي بالنهار وبالليل، مريح لعينك في أي وقت.</p></div>
   </div>
 </section>
 
 <section class="voice">
   <div class="big reveal">🔊 دوس على أي كلمة…<br><span class="gold">والتطبيق ينطقها لك بالعربي</span></div>
+  <div class="wave" aria-hidden="true"></div>
   <p class="reveal">أهم ميزة في CashR: النطق العربي باللمس للي مش بيعرف يقرا، وإدخال اسم العميل بصوتك والتطبيق يكتبه لك. حسابات محلك من غير ما تحتاج حد يقرالك.</p>
 </section>
 
-<section class="screens" id="screens">
+<section id="how">
+  <h2 class="sec-title reveal">بيشتغل <span class="gold">إزاي؟</span></h2>
+  <p class="sec-sub reveal">تلات خطوات وتبقى جاهز</p>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>حمّل وسجّل</h3><p>اعمل حسابك في دقيقة، أو ادخل كضيف على طول من غير حساب.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>ضيف عملاءك</h3><p>اكتب الاسم أو قوله بصوتك، أو هاته من جهات اتصال تليفونك.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>سجّل وذكّر</h3><p>سجّل البيع والدفعات، وابعت تذكير واتساب لما ييجي معاد السداد.</p></div>
+  </div>
+</section>
+
+<section id="screens">
   <h2 class="sec-title reveal">شوف التطبيق <span class="gold">من جوه</span></h2>
   <p class="sec-sub reveal">دوس على أي شاشة عشان تكبّرها</p>
   <div class="shots">
@@ -130,13 +192,23 @@ footer{background:#060f28;padding:56px 6vw 34px;text-align:center;border-top:1px
   </div>
 </section>
 
+<section>
+  <h2 class="sec-title reveal">مناسب <span class="gold">لمحلك</span> مهما كان</h2>
+  <p class="sec-sub reveal">أي نشاط بيبيع آجل، CashR معمول عشانه</p>
+  <div class="shops reveal">
+    <span>🛒 بقالة وسوبر ماركت</span><span>💊 صيدلية</span><span>👕 ملابس</span><span>🔧 قطع غيار</span>
+    <span>🍞 مخبز وحلويات</span><span>📱 موبايلات وإكسسوارات</span><span>🏗️ مواد بناء</span><span>✂️ ورش وخدمات</span>
+  </div>
+</section>
+
 <section class="download" id="download">
   <img class="reveal" src="img/icon.png" alt="أيقونة CashR">
   <h2 class="sec-title reveal">جاهز تنظّم <span class="gold">حسابات محلك؟</span></h2>
   <p class="sec-sub reveal">حمّل CashR دلوقتي وابدأ في دقيقة، أو ادخل كضيف من غير حساب</p>
-  <a class="btn reveal" style="font-size:22px;padding:18px 48px" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">⬇️ حمّل أحدث نسخة</a>
-  <div class="ver">الإصدار 2.7.0 • أندرويد • التحديثات بتوصل جوه التطبيق تلقائيًا</div>
+  <a class="btn reveal" style="font-size:22px;padding:18px 48px" href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.0/CashR-v2.7.0.apk">⬇️ حمّل التطبيق دلوقتي</a>
+  <div class="ver">لأندرويد • عربي وإنجليزي • وضع ليلي ونهاري</div>
 </section>
+</main>
 
 <footer id="contact">
   <a class="logo" href="#" style="justify-content:center"><img src="img/icon.png" alt="CashR">Cash<span>R</span></a>
@@ -154,7 +226,24 @@ footer{background:#060f28;padding:56px 6vw 34px;text-align:center;border-top:1px
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-// Three.js floating gold coins
+// rising orbs
+(function(){
+  const box=document.querySelector('.shapes'),cols=['#f5b921','#ffd75e','#19c2a6','#ff6b9d','#5b83ff'];
+  for(let i=0;i<26;i++){
+    const o=document.createElement('div');o.className='orb';
+    const s=5+Math.random()*15;
+    o.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:0;background:${cols[i%cols.length]};box-shadow:0 0 ${s}px ${cols[i%cols.length]};animation-duration:${13+Math.random()*17}s;animation-delay:${-Math.random()*22}s`;
+    box.appendChild(o);
+  }
+  // marquee content (duplicated for loop)
+  const items=['👥 عملاء وموردين','💰 بيع آجل ودفعات جزئية','🔊 نطق عربي باللمس','💬 تذكير واتساب','📊 تقارير وربح','☁️ بياناتك على حسابك','🛡️ قفل وبصمة','🌙 وضع ليلي'];
+  const html=items.map(t=>`<span>${t}</span>`).join('<span>✦</span>');
+  document.getElementById('track').innerHTML=html+'<span>✦</span>'+html+'<span>✦</span>';
+  // voice equalizer bars
+  const wave=document.querySelector('.wave');
+  for(let i=0;i<28;i++){const b=document.createElement('i');const h=14+Math.abs(Math.sin(i*.55))*46;b.style.height=h+'px';b.style.animationDelay=(-i*.07)+'s';wave.appendChild(b)}
+})();
+// Three.js floating gold coins + shapes
 (function(){
   const canvas=document.getElementById('bg3d');
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
@@ -163,19 +252,25 @@ footer{background:#060f28;padding:56px 6vw 34px;text-align:center;border-top:1px
   scene.add(new THREE.AmbientLight(0xffffff,.55));
   const key=new THREE.DirectionalLight(0xffd75e,1.4);key.position.set(5,8,6);scene.add(key);
   const rim=new THREE.PointLight(0x3a6bff,1.6);rim.position.set(-8,-4,4);scene.add(rim);
+  const pink=new THREE.PointLight(0xff6b9d,1.1);pink.position.set(8,-5,3);scene.add(pink);
   const gold=new THREE.MeshStandardMaterial({color:0xf5b921,metalness:.9,roughness:.25});
   const gold2=new THREE.MeshStandardMaterial({color:0xffd75e,metalness:.85,roughness:.35});
-  const coins=[];
-  for(let i=0;i<26;i++){
+  const teal=new THREE.MeshStandardMaterial({color:0x19c2a6,metalness:.6,roughness:.35});
+  const movers=[];
+  function add(mesh,x,y,z){mesh.position.set(x,y,z);mesh.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+    mesh.userData={s:.3+Math.random()*.9,o:Math.random()*6.28,y,drift:(Math.random()-.5)*.35};
+    scene.add(mesh);movers.push(mesh)}
+  for(let i=0;i<24;i++){
     const r=.35+Math.random()*.75;
-    const coin=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.12,40),Math.random()>.5?gold:gold2);
-    coin.position.set((Math.random()-.5)*24,(Math.random()-.5)*13,-2-Math.random()*6);
-    coin.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
-    coin.userData={s:.3+Math.random()*.8,o:Math.random()*6.28,y:coin.position.y};
-    scene.add(coin);coins.push(coin);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(r,r,.12,40),Math.random()>.5?gold:gold2),
+        (Math.random()-.5)*24,(Math.random()-.5)*13,-2-Math.random()*6);
   }
-  const stars=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xffd75e,size:.05,transparent:true,opacity:.8}));
-  const pos=[];for(let i=0;i<500;i++)pos.push((Math.random()-.5)*30,(Math.random()-.5)*16,-4-Math.random()*6);
+  for(let i=0;i<7;i++)add(new THREE.Mesh(new THREE.TorusGeometry(.55+Math.random()*.5,.16,14,40),gold2),
+        (Math.random()-.5)*23,(Math.random()-.5)*12,-3-Math.random()*5);
+  for(let i=0;i<8;i++)add(new THREE.Mesh(new THREE.IcosahedronGeometry(.32+Math.random()*.4,0),Math.random()>.5?teal:gold),
+        (Math.random()-.5)*24,(Math.random()-.5)*13,-2-Math.random()*6);
+  const stars=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xffd75e,size:.05,transparent:true,opacity:.85}));
+  const pos=[];for(let i=0;i<550;i++)pos.push((Math.random()-.5)*30,(Math.random()-.5)*16,-4-Math.random()*6);
   stars.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(stars);
   let mx=0,my=0;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -185,29 +280,50 @@ footer{background:#060f28;padding:56px 6vw 34px;text-align:center;border-top:1px
   (function loop(){
     requestAnimationFrame(loop);
     const t=clock.getElapsedTime();
-    coins.forEach(c=>{c.rotation.x+=.008*c.userData.s;c.rotation.y+=.012*c.userData.s;c.position.y=c.userData.y+Math.sin(t*c.userData.s+c.userData.o)*.45});
-    stars.rotation.z=t*.012;
-    camera.position.x+=(mx*2.2-camera.position.x)*.04;
-    camera.position.y+=(-my*1.4-camera.position.y)*.04;
+    movers.forEach(m=>{m.rotation.x+=.008*m.userData.s;m.rotation.y+=.013*m.userData.s;
+      m.position.y=m.userData.y+Math.sin(t*m.userData.s+m.userData.o)*.5;
+      m.position.x+=Math.sin(t*.25+m.userData.o)*.0035+m.userData.drift*.0016;
+      if(m.position.x>13)m.position.x=-13;if(m.position.x<-13)m.position.x=13});
+    stars.rotation.z=t*.014;
+    camera.position.x+=(mx*2.4-camera.position.x)*.04;
+    camera.position.y+=(-my*1.5-camera.position.y)*.04;
     camera.lookAt(0,0,0);
     renderer.render(scene,camera);
   })();
 })();
 // GSAP animations
 gsap.registerPlugin(ScrollTrigger);
-gsap.from('.hero .badge,.hero h1,.hero p,.hero .cta,.hero .stats',{y:50,opacity:0,duration:1,stagger:.14,ease:'power3.out'});
-gsap.from('#heroPhone',{x:-90,opacity:0,rotate:4,duration:1.2,ease:'power3.out',delay:.3});
-gsap.to('#heroPhone',{y:-16,rotate:-1.5,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
-document.querySelectorAll('.reveal').forEach(el=>{
-  gsap.to(el,{opacity:1,y:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+gsap.from('.hero .badge,.hero h1,.hero p,.hero .cta,.hero .stats',{y:56,opacity:0,duration:1,stagger:.14,ease:'power3.out'});
+gsap.from('.phonewrap',{x:-100,opacity:0,duration:1.2,ease:'power3.out',delay:.3});
+gsap.to('#heroPhone',{y:-17,rotate:-1.2,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+document.querySelectorAll('.chip').forEach((c,i)=>{
+  gsap.from(c,{scale:0,opacity:0,duration:.7,delay:.9+i*.22,ease:'back.out(2.2)'});
+  gsap.to(c,{y:i%2?13:-13,rotate:i%2?-2:2,duration:2.1+i*.35,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.6});
+});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  gsap.fromTo(el,{opacity:0,y:52,rotate:i%2?.6:-.6},{opacity:1,y:0,rotate:0,duration:.95,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 89%'}});
 });
 document.querySelectorAll('[data-count]').forEach(el=>{
   const end=+el.dataset.count,obj={v:0};
   gsap.to(obj,{v:end,duration:2,delay:.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(obj.v)});
 });
+// card tilt following pointer
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    gsap.to(card,{rotateY:x*13,rotateX:-y*13,y:-7,duration:.4,ease:'power2.out',transformPerspective:750});
+  });
+  card.addEventListener('pointerleave',()=>gsap.to(card,{rotateY:0,rotateX:0,y:0,duration:.55,ease:'power3.out'}));
+});
+// parallax blobs on scroll
+gsap.to('.blob.b1',{y:190,scrollTrigger:{scrub:1.2,start:0,end:'max'}});
+gsap.to('.blob.b2',{y:-230,scrollTrigger:{scrub:1.2,start:0,end:'max'}});
+gsap.to('.blob.b3',{y:-150,scrollTrigger:{scrub:1.2,start:0,end:'max'}});
 // Lightbox
 const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
-document.querySelectorAll('.shots img').forEach(img=>img.onclick=()=>{lbi.src=img.src;lb.style.display='flex';gsap.from(lbi,{scale:.85,opacity:0,duration:.4,ease:'power3.out'})});
+document.querySelectorAll('.shots img').forEach(img=>img.onclick=()=>{lbi.src=img.src;lb.style.display='flex';gsap.from(lbi,{scale:.82,opacity:0,rotate:-2,duration:.45,ease:'back.out(1.6)'})});
 lb.onclick=()=>lb.style.display='none';
 </script>
 </body>
