@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم المحارة | أسماك طازجة في الإسكندرية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0077be;
+            --secondary: #004b87;
+            --accent: #ff9900;
+            --bg-light: #f0f8ff;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 75, 135, 0.8), rgba(0, 75, 135, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0 50 Q 25 0 50 50 T 100 50" fill="none" stroke="white" stroke-width="2" opacity="0.2"/></svg>');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e68a00;
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .item-img {
+            height: 200px;
+            background: linear-gradient(45deg, #e0f7fa, #b2ebf2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .item-content {
+            padding: 20px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .item-price {
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .about-section {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .contact-item h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #002b49;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                <circle cx="12" cy="12" r="3" />
+            </svg>
+            مطعم المحارة
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#menu">القائمة</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>أصالة البحر في كل قضمة</h1>
+        <p>نقدم لكم أشهى أنواع الأسماك الطازجة والمأكولات البحرية في قلب الإسكندرية، بجودة عالية وخدمة استثنائية.</p>
+        <a href="#menu" class="btn">تصفح القائمة</a>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">قائمة الطعام</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="item-img">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0077be" stroke-width="2">
+                        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    </svg>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <h3 class="item-title">سمك بلطي مشوي</h3>
+                        <span class="item-price">150 ج.م</span>
+                    </div>
+                    <p>سمك بلطي طازج مشوي على الفحم مع توابل سرية وخضروات سوتيه.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0077be" stroke-width="2">
+                        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    </svg>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <h3 class="item-title">جراد البحر</h3>
+                        <span class="item-price">350 ج.م</span>
+                    </div>
+                    <p>جراد البحر الطازج مع زبدة الثوم والليمون، طبق فاخر لعشاق المأكولات البحرية.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0077be" stroke-width="2">
+                        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    </svg>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <h3 class="item-title">حساء الجمبري</h3>
+                        <span class="item-price">120 ج.م</span>
+                    </div>
+                    <p>حساء دافئ من الجمبري الطازج مع الخضروات والخبز المحمص.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0077be" stroke-width="2">
+                        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    </svg>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <h3 class="item-title">سمك قاروص مقلي</h3>
+                        <span class="item-price">180 ج.م</span>
+                    </div>
+                    <p>شرائح سمك قاروص مقرمشة مع سلطة خضراء وصوص الطحينة.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0077be" stroke-width="2">
+                        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    </svg>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <h3 class="item-title">محار مشوي</h3>
+                        <span class="item-price">280 ج.م</span>
+                    </div>
+                    <p>محار طازج مشوي مع زبدة الأعشاب والليمون، تجربة بحرية فريدة.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0077be" stroke-width="2">
+                        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    </svg>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <h3 class="item-title">سلطة الجمبري</h3>
+                        <span class="item-price">160 ج.م</span>
+                    </div>
+                    <p>جمبري طازج مع الخضروات الطازجة وصوص الليمون، طبق صحي ولذيذ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <h2 class="section-title">من نحن</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">قصة مطعم المحارة</h3>
+                <p>منذ عام 2010، ونحن نقدم لأهالي الإسكندرية وزوارها أشهى المأكولات البحرية. نختار سمكنا طازجاً من أسواق الميناء كل صباح، ونحضره بأيدي طهاة محترفين يجمعون بين الأصالة والإبداع.</p>
+                <br>
+                <p>موقعنا المطل على البحر يمنح زبائننا تجربة فريدة، حيث يمكنهم الاستمتاع بالطعام مع إطلالة ساحرة على أمواج المتوسط.</p>
+            </div>
+            <div class="about-img">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="section-title" style="color: white;">تواصل معنا</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>العنوان</h3>
+                <p>كورنيش الإسكندرية، أمام الميناء الشرقي</p>
+            </div>
+            <div class="contact-item">
+                <h3>الهاتف</h3>
+                <p>03-444-5556<br>010-1234-5678</p>
+            </div>
+            <div class="contact-item">
+                <h3>ساعات العمل</h3>
+                <p>يومياً من 12 ظهراً<br>حتى 12 منتصف الليل</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 مطعم المحارة. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
