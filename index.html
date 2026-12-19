@@ -1,31 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b2a4a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>CashR — حسابات محلك بقت أسهل</title>
-<meta name="description" content="CashR تطبيق إدارة حسابات المحل والديون: عملاء، دفعات، تقارير، تذكير واتساب، وصوت عربي.">
-<link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/site.css" integrity="sha384-jWhscRHXoo7ifwvhWKWlTYmsyHyAXu4pR3d8OjUnmPf6qZ4JxAYYSZl1zEV7iokm">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<title>CashR — المكان الصح | حسابات محلك بقت أسهل</title>
+<meta name="description" content="CashR تطبيق إدارة حسابات المحلات والتجار: عملاء وموردين، ديون ودفعات، تقارير واضحة، تذكير واتساب بضغطة واحدة، وصوت عربي يقرأ لك الحساب. نزّل أحدث إصدار.">
+<link rel="canonical" href="https://rffmm.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CashR">
+<meta property="og:title" content="CashR — المكان الصح">
+<meta property="og:description" content="حسابات محلك بقت أسهل: عملاء، ديون، تقارير، تذكير واتساب وصوت عربي.">
+<meta property="og:url" content="https://rffmm.github.io/">
+<meta property="og:image" content="https://rffmm.github.io/assets/icon.png">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/glass.css" integrity="sha384-1kosHR6bm0nmwIH27dFVujy/uBjLuqxS3v5+PWD2tlWkeQEWdjJBNO5MwQd/jpZZ">
 </head>
 <body>
-<div id="root"></div>
-<noscript>
-  <div style="text-align:center;padding:3rem 1rem">
-    <h1>CashR — حسابات محلك بقت أسهل</h1>
-    <p><a href="https://github.com/rffmm/cashr-updates/releases/download/v2.7.5/CashR-v2.7.5.apk" style="color:#f6c453;font-weight:900">حمّل أحدث نسخة</a></p>
-    <p>
-      <a href="https://wa.me/201027814323" style="color:#12224a">واتساب</a> ·
-      <a href="https://www.facebook.com/share/1KfhscxGw7/" style="color:#12224a">فيسبوك</a> ·
-      <a href="mailto:cashrrrapp@gmail.com" style="color:#12224a">cashrrrapp@gmail.com</a>
-    </p>
+<div class="wrap">
+<header>
+  <div class="bar">
+    <div class="brand"><img src="assets/icon.png" alt="شعار CashR" width="192" height="192"><span>Cash<b>R</b></span></div>
+    <div class="langwrap">
+      <button class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langName">عربي</span>
+      </button>
+      <div class="langmenu" id="langMenu">
+        <button data-lang="ar">عربي</button>
+        <button data-lang="en">English</button>
+        <button data-lang="fr">Français</button>
+      </div>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="الوضع الليلي / النهاري">🌙</button>
+    <a class="iconbtn" data-download href="https://github.com/rffmm/cashr-updates/releases/download/v2.8.3/CashR-v2.8.3.apk" aria-label="تنزيل أحدث إصدار من CashR">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+    </a>
   </div>
-</noscript>
-<script src="assets/react-18.3.1.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
-<script src="assets/react-dom-18.3.1.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
-<script src="assets/app.js" integrity="sha384-iwW6HggxiY/fscJSFo2n5xbfl8Vmwh1XsA4Is7vBVhDefZyS+abConWX6ZXWyLib"></script>
+</header>
+
+<section class="hero">
+  <span class="badge"><i></i><span data-i="badge">تطبيق إدارة حسابات المحلات والتجار</span></span>
+  <div><h1 class="glowtab"><span class="inner" data-i="hero">المكان الصح</span></h1></div>
+  <div>
+    <a class="download" data-download href="https://github.com/rffmm/cashr-updates/releases/download/v2.8.3/CashR-v2.8.3.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+      <span data-i="download">نزّل أحدث إصدار</span>
+    </a>
+  </div>
+
+  <div class="chips">
+    <span class="chip" data-i="chip1">عربي بالكامل</span>
+    <span class="chip" data-i="chip2">صوت عربي يقرأ لك الحساب</span>
+    <span class="chip" data-i="chip3">بياناتك محمية</span>
+  </div>
+
+  <div class="phone" tabindex="0" role="button" aria-label="الشاشة الرئيسية في CashR — اضغط لعرض الأيقونات">
+    <img src="assets/screen-home.webp" alt="الشاشة الرئيسية في تطبيق CashR" width="1088" height="2352" fetchpriority="high" decoding="async">
+    <div class="floatcard">
+      <span class="wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+      <span><span data-i="wa1">تذكير واتساب</span><small data-i="wa2">بضغطة واحدة للعميل</small></span>
+    </div>
+    <div class="iconlayer" aria-hidden="true">
+      <span class="pop p1"><svg viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M5 3v18M9.5 9l2 2 3.5-4"/></svg></span>
+      <span class="pop p2"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="13" r="1.3" fill="#fff" stroke="none"/></svg></span>
+      <span class="pop p3"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span>
+      <span class="pop p4"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span>
+      <span class="pop p5"><svg viewBox="0 0 24 24"><path d="M3.5 11L12 3.5 20.5 11M6 9.5V20h12V9.5"/></svg></span>
+      <span class="pop p6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16.5 5.2a3.5 3.5 0 0 1 0 6.1M18.5 14.9c1.6.8 2.5 2.4 2.5 4.6"/></svg></span>
+      <span class="pop p7"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span>
+      <span class="pop p8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+      <span class="pop p9"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <h2 class="glowtab"><span class="inner" data-i="featTitle">كل اللي محلك محتاجه</span></h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="section">
+  <!-- small 3D eye looking down -->
+  <div class="eyebox" aria-hidden="true">
+    <svg class="eye" viewBox="0 0 120 84">
+      <defs>
+        <radialGradient id="sclera" cx="42%" cy="30%" r="85%">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#eef6fd"/><stop offset="100%" stop-color="#c9dff2"/>
+        </radialGradient>
+        <radialGradient id="iris" cx="40%" cy="32%" r="80%">
+          <stop offset="0%" stop-color="#7fe7f2"/><stop offset="42%" stop-color="#12a5c4"/>
+          <stop offset="78%" stop-color="#1769c2"/><stop offset="100%" stop-color="#0b3a6e"/>
+        </radialGradient>
+        <linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2f9be8"/><stop offset="100%" stop-color="#1769c2"/>
+        </linearGradient>
+        <clipPath id="eyeclip"><path d="M6 42 Q60 -14 114 42 Q60 92 6 42 Z"/></clipPath>
+      </defs>
+      <!-- lashes -->
+      <g stroke="#0b3a6e" stroke-width="4.5" stroke-linecap="round">
+        <path d="M28 20 L20 8"/><path d="M60 10 L60 -2" transform="translate(0 4)"/><path d="M92 20 L100 8"/>
+      </g>
+      <path d="M6 42 Q60 -14 114 42 Q60 92 6 42 Z" fill="url(#sclera)"/>
+      <g clip-path="url(#eyeclip)">
+        <g class="pupilgrp">
+          <circle cx="60" cy="44" r="21" fill="url(#iris)"/>
+          <circle cx="60" cy="44" r="21" fill="none" stroke="#0b3a6e" stroke-width="2" opacity=".45"/>
+          <circle cx="60" cy="46" r="9.5" fill="#06182e"/>
+          <circle cx="53" cy="37" r="4.6" fill="#fff"/>
+          <circle cx="67" cy="52" r="2.4" fill="#bff1ff"/>
+        </g>
+        <ellipse cx="38" cy="24" rx="26" ry="9" fill="#fff" opacity=".55" transform="rotate(-14 38 24)"/>
+        <!-- blinking lid -->
+        <g class="lid"><path d="M2 40 Q60 -18 118 40 L118 86 L2 86 Z" fill="url(#lidg)"/></g>
+      </g>
+      <path d="M6 42 Q60 -14 114 42" fill="none" stroke="#0b3a6e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M14 52 Q60 88 106 52" fill="none" stroke="#7fb6dd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </svg>
+  </div>
+  <div class="screens" id="screens">
+    <figure tabindex="0" role="button" data-cap="s3"><img src="assets/screen-login.webp" alt="شاشة تسجيل الدخول في CashR" width="1088" height="2352" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><figcaption data-i="s3">تسجيل الدخول</figcaption></figure>
+    <figure tabindex="0" role="button" data-cap="s4"><img src="assets/screen-home.webp" alt="الشاشة الرئيسية في تطبيق CashR" width="1088" height="2352" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><figcaption data-i="s4">الرئيسية</figcaption></figure>
+    <figure tabindex="0" role="button" data-cap="s1"><img src="assets/screen-accounts.webp" alt="شاشة الحسابات في CashR" width="1088" height="2352" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><figcaption data-i="s1">الحسابات</figcaption></figure>
+    <figure tabindex="0" role="button" data-cap="s2"><img src="assets/screen-reports.webp" alt="شاشة التقارير في CashR" width="1088" height="2352" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><figcaption data-i="s2">التقارير</figcaption></figure>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="glowtab"><span class="inner" data-i="ctaTitle">ابدأ من النهاردة</span></h2>
+  <div>
+    <a class="download" data-download href="https://github.com/rffmm/cashr-updates/releases/download/v2.8.3/CashR-v2.8.3.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+      <span data-i="download">نزّل أحدث إصدار</span>
+    </a>
+  </div>
+  <div class="contacts">
+    <a class="wa" href="https://wa.me/201027814323" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+    <a class="fb" href="https://www.facebook.com/share/1KfhscxGw7/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+    <a class="gm" href="mailto:cashrrrapp@gmail.com" aria-label="Email"><svg viewBox="0 0 48 48"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75L35 40h7c1.1 0 2-.9 2-2V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.1 0-2-.9-2-2V16.2z"/><polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859C7.144 6.784 3 8.906 3 12.298z"/><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341C40.856 6.784 45 8.906 45 12.298z"/></svg></a>
+    <a class="web" href="https://rffmm.github.io/" aria-label="Website"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.7 3.9 5.8 3.9 9.2s-1.3 6.5-3.9 9.2c-2.6-2.7-3.9-5.8-3.9-9.2S9.4 5.5 12 2.8z"/></svg></a>
+  </div>
+  <div class="legal" id="legal">
+    <button class="legalcard c0" data-legal="0">
+      <span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg0a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a7f3ea"/><stop offset="55%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0b7d99"/></linearGradient></defs><ellipse cx="50" cy="92" rx="29" ry="6" fill="#000" opacity=".18"/><path d="M50 6l32 11v26c0 24-14 40-32 49C32 83 18 67 18 43V17z" fill="#075e74" transform="translate(0 4)"/><path d="M50 6l32 11v26c0 24-14 40-32 49C32 83 18 67 18 43V17z" fill="url(#lg0a)"/><path d="M50 14l24 8v21c0 19-10.5 32-24 39.5C36.5 75 26 62 26 43V22z" fill="#fff" opacity=".28"/><ellipse cx="39" cy="27" rx="13" ry="6" fill="#fff" opacity=".65" transform="rotate(-18 39 27)"/><path d="M28 50s8-13 22-13 22 13 22 13-8 13-22 13-22-13-22-13z" fill="#fff"/><circle cx="50" cy="50" r="8.5" fill="#0b5e75"/><circle cx="47" cy="47" r="2.8" fill="#fff"/></svg></span>
+      <h3 data-i="legal0t">سياسة الخصوصية</h3><p data-i="legal0s">بياناتك ملكك لوحدك</p>
+      <span class="open" data-i="legalOpen">اقرأ التفاصيل</span>
+    </button>
+    <button class="legalcard c4" data-legal="1">
+      <span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="55%" stop-color="#7c6cf0"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><ellipse cx="50" cy="92" rx="29" ry="6" fill="#000" opacity=".18"/><path d="M50 6l32 11v26c0 24-14 40-32 49C32 83 18 67 18 43V17z" fill="#2f279c" transform="translate(0 4)"/><path d="M50 6l32 11v26c0 24-14 40-32 49C32 83 18 67 18 43V17z" fill="url(#lg1a)"/><path d="M50 14l24 8v21c0 19-10.5 32-24 39.5C36.5 75 26 62 26 43V22z" fill="#fff" opacity=".26"/><ellipse cx="39" cy="27" rx="13" ry="6" fill="#fff" opacity=".65" transform="rotate(-18 39 27)"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M50 34a13 13 0 0 1 13 13v9"/><path d="M37 47a13 13 0 0 1 26 0v11a19 19 0 0 1-4 12"/><path d="M50 42a5.5 5.5 0 0 1 5.5 5.5V58a14 14 0 0 1-2.6 8.4"/><path d="M44.5 58v4.5a16 16 0 0 1-3.2 9.5"/></g></svg></span>
+      <h3 data-i="legal1t">الأمان</h3><p data-i="legal1s">قفل وبصمة وحماية</p>
+      <span class="open" data-i="legalOpen">اقرأ التفاصيل</span>
+    </button>
+    <button class="legalcard c3" data-legal="2">
+      <span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe08a"/><stop offset="55%" stop-color="#ffb03a"/><stop offset="100%" stop-color="#e07f13"/></linearGradient><radialGradient id="lg2b" cx="38%" cy="30%" r="85%"><stop offset="0%" stop-color="#fff7e0"/><stop offset="100%" stop-color="#ffd34d"/></radialGradient></defs><ellipse cx="50" cy="93" rx="28" ry="5.5" fill="#000" opacity=".18"/><path d="M36 68l-7 24 13-7 8 8 4-22z" fill="#be123c"/><path d="M64 68l7 24-13-7-8 8-4-22z" fill="#e11d48"/><path d="M50 4l7.5 8.6L68 8l2.8 11.2L82 20l-3.4 11L89 36.4 81.4 44 89 51.6 78.6 57 82 68l-11.2.8L68 80l-10.5-4.6L50 84l-7.5-8.6L32 80l-2.8-11.2L18 68l3.4-11L11 51.6 18.6 44 11 36.4 21.4 31 18 20l11.2-.8L32 8l10.5 4.6z" fill="#b45f0a" transform="translate(0 3)"/><path d="M50 4l7.5 8.6L68 8l2.8 11.2L82 20l-3.4 11L89 36.4 81.4 44 89 51.6 78.6 57 82 68l-11.2.8L68 80l-10.5-4.6L50 84l-7.5-8.6L32 80l-2.8-11.2L18 68l3.4-11L11 51.6 18.6 44 11 36.4 21.4 31 18 20l11.2-.8L32 8l10.5 4.6z" fill="url(#lg2a)"/><circle cx="50" cy="44" r="23" fill="url(#lg2b)"/><circle cx="50" cy="44" r="23" fill="none" stroke="#fff3c4" stroke-width="2.6"/><path d="M60.5 35.5A13 13 0 1 0 60.5 52.5" fill="none" stroke="#9a5a03" stroke-width="6.5" stroke-linecap="round"/><ellipse cx="41" cy="31" rx="9" ry="4.6" fill="#fff" opacity=".8" transform="rotate(-22 41 31)"/></svg></span>
+      <h3 data-i="legal2t">حقوق الملكية</h3><p data-i="legal2s">كل الحقوق محفوظة</p>
+      <span class="open" data-i="legalOpen">اقرأ التفاصيل</span>
+    </button>
+    <button class="legalcard c5" data-legal="3">
+      <span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5b7fa6"/><stop offset="55%" stop-color="#2c4a73"/><stop offset="100%" stop-color="#142c4d"/></linearGradient><radialGradient id="lg3b" cx="38%" cy="30%" r="85%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="55%" stop-color="#7fb6dd"/><stop offset="100%" stop-color="#2f6db3"/></radialGradient><linearGradient id="lg3c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe08a"/><stop offset="55%" stop-color="#ffc233"/><stop offset="100%" stop-color="#e8930c"/></linearGradient></defs><ellipse cx="50" cy="93" rx="30" ry="5.5" fill="#000" opacity=".22"/><rect x="13" y="12" width="74" height="78" rx="16" fill="#0b1e38"/><rect x="13" y="8" width="74" height="78" rx="16" fill="url(#lg3a)"/><rect x="13" y="8" width="74" height="78" rx="16" fill="none" stroke="#9fc7ec" stroke-width="2" opacity=".55"/><ellipse cx="36" cy="20" rx="17" ry="6" fill="#fff" opacity=".4" transform="rotate(-13 36 20)"/><circle cx="50" cy="47" r="27" fill="#0e2a4d"/><circle cx="50" cy="46" r="27" fill="url(#lg3b)"/><circle cx="50" cy="46" r="21.5" fill="none" stroke="#eaf5ff" stroke-width="2.4" opacity=".8"/><g stroke="url(#lg3c)" stroke-width="6" stroke-linecap="round"><path d="M50 46V29"/><path d="M50 46l14.7 8.5"/><path d="M50 46l-14.7 8.5"/></g><g fill="url(#lg3c)"><circle cx="50" cy="28" r="5"/><circle cx="65.6" cy="55.5" r="5"/><circle cx="34.4" cy="55.5" r="5"/></g><circle cx="50" cy="46" r="8.5" fill="url(#lg3c)"/><circle cx="50" cy="46" r="8.5" fill="none" stroke="#fff3c4" stroke-width="2"/><circle cx="47" cy="43" r="2.6" fill="#fff" opacity=".9"/><g fill="#cfe7fb"><circle cx="21" cy="16" r="2.6"/><circle cx="79" cy="16" r="2.6"/><circle cx="21" cy="78" r="2.6"/><circle cx="79" cy="78" r="2.6"/></g></svg></span>
+      <h3 data-i="legal3t">الخزنة السرية</h3><p data-i="legal3s">ملفاتك المخفية بأمان</p>
+      <span class="open" data-i="legalOpen">اقرأ التفاصيل</span>
+    </button>
+  </div>
+  <footer>CashR · rFM</footer>
+</section>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lb-card">
+    <button class="lb-close" id="lbClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="lbImg" src="assets/screen-login.webp" alt="لقطة شاشة من تطبيق CashR" width="1088" height="2352" decoding="async">
+    <div class="lb-cap" id="lbCap">تسجيل الدخول</div>
+    <div class="lb-count" id="lbCount">1 / 4</div>
+  </div>
+</div>
+
+<div class="legalbox" id="legalbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lg-card c0" id="lgCard">
+    <button class="lg-close" id="lgClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="ic" id="lgIcon"></div>
+    <h3 id="lgTitle"></h3>
+    <ul id="lgList"></ul>
+    <a class="lg-link" id="lgLink" href="privacy.html" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+
+<script src="assets/glass.js" integrity="sha384-tfi6KRvGYc9A0C7niNq7MR5RYl2z1q5zbqdbLC2E42FiM7SgcxQMgSdB+MCfAVHD" defer></script>
+<noscript><div>
+<p><a data-download href="https://github.com/rffmm/cashr-updates/releases/download/v2.8.3/CashR-v2.8.3.apk">نزّل أحدث إصدار من CashR</a></p>
+<p><a href="https://wa.me/201027814323">واتساب</a> · <a href="https://www.facebook.com/share/1KfhscxGw7/">فيسبوك</a> · <a href="mailto:cashrrrapp@gmail.com">cashrrrapp@gmail.com</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+</div></noscript>
 </body>
 </html>
